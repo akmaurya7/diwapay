@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiwaPAY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="viewport-bg">
+    <main class="app-shell" aria-label="DiwaPAY Authentication">
+      <!-- ==================== LOGIN VIEW ==================== -->
+      <section id="login-view" class="view active" aria-labelledby="login-heading">
+        <h1 id="login-heading" class="sr-only">DiwaPAY Login</h1>
+
+        <header class="hero-header">
+          <div class="brand-lockup">
+            <svg
+              class="dp-logo"
+              viewBox="0 0 110 88"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="goldGradLogin" x1="15" y1="8" x2="95" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6E299" />
+                  <stop offset="50%" stop-color="#DFBC68" />
+                  <stop offset="100%" stop-color="#C89B41" />
+                </linearGradient>
+              </defs>
+              <!-- Letter d -->
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M39 6H52V42C52 54.7025 41.7025 65 29 65C16.2975 65 6 54.7025 6 42C6 29.2975 16.2975 19 29 19C32.72 19 36.2339 19.8832 39 21.451V6ZM29 51.5C34.2467 51.5 38.5 47.2467 38.5 42C38.5 36.7533 34.2467 32.5 29 32.5C23.7533 32.5 19.5 36.7533 19.5 42C19.5 47.2467 23.7533 51.5 29 51.5Z"
+                fill="url(#goldGradLogin)"
+              />
+              <!-- Letter p -->
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M58 82H71V62.549C73.7661 64.1168 77.28 65 81 65C93.7025 65 104 54.7025 104 42C104 29.2975 93.7025 19 81 19C68.2975 19 58 29.2975 58 42V82ZM81 51.5C86.2467 51.5 90.5 47.2467 90.5 42C90.5 36.7533 86.2467 32.5 81 32.5C75.7533 32.5 71.5 36.7533 71.5 42C71.5 47.2467 75.7533 51.5 81 51.5Z"
+                fill="url(#goldGradLogin)"
+              />
+            </svg>
+            <span class="brand-name">DiwaPAY</span>
+          </div>
+          <svg class="hero-cutout" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 34 L290 34 Q328 34 358 18 L420 0 L420 34 Z" fill="#FFFFFF" />
+          </svg>
+        </header>
+
+        <form id="login-form" class="form-body form-overlap" novalidate>
+          <div class="input-group phone-group">
+            <span class="country-code">+91</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input
+              id="login-phone"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Enter phone number"
+              autocomplete="tel-national"
+              aria-label="Phone number"
+            />
+          </div>
+
+          <div class="input-group">
+            <input
+              id="login-password"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              aria-label="Password"
+            />
+          </div>
+
+          <div class="input-group">
+            <input
+              id="login-pin"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="6-digit PIN"
+              autocomplete="off"
+              aria-label="6-digit PIN"
+            />
+          </div>
+
+          <div class="row-between">
+            <button type="button" id="go-register-btn" class="text-link-underline">
+              Register
+            </button>
+            <label class="checkbox-label">
+              <input id="remember-me" type="checkbox" class="custom-checkbox" />
+              <span>Remember Me</span>
+            </label>
+          </div>
+
+          <div class="privacy-row">
+            <label class="checkbox-label">
+              <input id="agree-privacy" type="checkbox" class="custom-checkbox" checked />
+              <span>
+                Agree "<button type="button" id="open-privacy-btn" class="inline-link">User Privacy Agreement</button>"
+              </span>
+            </label>
+          </div>
+
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" id="forget-password-btn" class="btn btn-outline">
+            Forget Password
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== REGISTER VIEW ==================== -->
+      <section id="register-view" class="view" aria-labelledby="register-heading" hidden>
+        <div class="top-nav">
+          <button type="button" id="register-back-btn" class="nav-back-btn" aria-label="Back to Login">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h1 id="register-heading" class="top-nav-title">Register</h1>
+          <span class="nav-spacer" aria-hidden="true"></span>
+        </div>
+
+        <header class="hero-header hero-header-compact">
+          <div class="brand-lockup">
+            <svg
+              class="dp-logo"
+              viewBox="0 0 110 88"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="goldGradReg" x1="15" y1="8" x2="95" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6E299" />
+                  <stop offset="50%" stop-color="#DFBC68" />
+                  <stop offset="100%" stop-color="#C89B41" />
+                </linearGradient>
+              </defs>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M39 6H52V42C52 54.7025 41.7025 65 29 65C16.2975 65 6 54.7025 6 42C6 29.2975 16.2975 19 29 19C32.72 19 36.2339 19.8832 39 21.451V6ZM29 51.5C34.2467 51.5 38.5 47.2467 38.5 42C38.5 36.7533 34.2467 32.5 29 32.5C23.7533 32.5 19.5 36.7533 19.5 42C19.5 47.2467 23.7533 51.5 29 51.5Z"
+                fill="url(#goldGradReg)"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M58 82H71V62.549C73.7661 64.1168 77.28 65 81 65C93.7025 65 104 54.7025 104 42C104 29.2975 93.7025 19 81 19C68.2975 19 58 29.2975 58 42V82ZM81 51.5C86.2467 51.5 90.5 47.2467 90.5 42C90.5 36.7533 86.2467 32.5 81 32.5C75.7533 32.5 71.5 36.7533 71.5 42C71.5 47.2467 75.7533 51.5 81 51.5Z"
+                fill="url(#goldGradReg)"
+              />
+            </svg>
+            <span class="brand-name">DiwaPAY</span>
+          </div>
+          <svg class="hero-cutout" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 34 L290 34 Q328 34 358 18 L420 0 L420 34 Z" fill="#FFFFFF" />
+          </svg>
+        </header>
+
+        <form id="register-form" class="form-body form-overlap" novalidate>
+          <div class="input-group">
+            <input
+              id="reg-username"
+              type="text"
+              placeholder="User Name"
+              autocomplete="username"
+              aria-label="User Name"
+            />
+          </div>
+
+          <div class="input-group">
+            <input
+              id="reg-password"
+              type="password"
+              placeholder="Password"
+              autocomplete="new-password"
+              aria-label="Password"
+            />
+          </div>
+
+          <div class="input-group phone-group">
+            <span class="country-code">+91</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input
+              id="reg-phone"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Enter phone number"
+              autocomplete="tel-national"
+              aria-label="Phone number"
+            />
+          </div>
+
+          <div class="input-group">
+            <input
+              id="reg-otp"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="OTP Code"
+              autocomplete="one-time-code"
+              aria-label="OTP Code"
+            />
+          </div>
+
+          <div class="input-group">
+            <input
+              id="reg-invite"
+              type="text"
+              placeholder="Invite Code"
+              autocomplete="off"
+              aria-label="Invite Code"
+            />
+          </div>
+
+          <p id="register-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-signup">Sign Up</button>
+        </form>
+      </section>
+
+      <!-- ==================== VERIFICATION CODE VIEW ==================== -->
+      <section id="otp-view" class="view" aria-labelledby="otp-heading" hidden>
+        <header class="hero-header hero-header-otp">
+          <div class="brand-lockup">
+            <svg
+              class="dp-logo"
+              viewBox="0 0 110 88"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="goldGradOtp" x1="15" y1="8" x2="95" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6E299" />
+                  <stop offset="50%" stop-color="#DFBC68" />
+                  <stop offset="100%" stop-color="#C89B41" />
+                </linearGradient>
+              </defs>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M39 6H52V42C52 54.7025 41.7025 65 29 65C16.2975 65 6 54.7025 6 42C6 29.2975 16.2975 19 29 19C32.72 19 36.2339 19.8832 39 21.451V6ZM29 51.5C34.2467 51.5 38.5 47.2467 38.5 42C38.5 36.7533 34.2467 32.5 29 32.5C23.7533 32.5 19.5 36.7533 19.5 42C19.5 47.2467 23.7533 51.5 29 51.5Z"
+                fill="url(#goldGradOtp)"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M58 82H71V62.549C73.7661 64.1168 77.28 65 81 65C93.7025 65 104 54.7025 104 42C104 29.2975 93.7025 19 81 19C68.2975 19 58 29.2975 58 42V82ZM81 51.5C86.2467 51.5 90.5 47.2467 90.5 42C90.5 36.7533 86.2467 32.5 81 32.5C75.7533 32.5 71.5 36.7533 71.5 42C71.5 47.2467 75.7533 51.5 81 51.5Z"
+                fill="url(#goldGradOtp)"
+              />
+            </svg>
+            <span class="brand-name">DiwaPAY</span>
+          </div>
+          <svg class="hero-cutout" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 34 L290 34 Q328 34 358 18 L420 0 L420 34 Z" fill="#FFFFFF" />
+          </svg>
+        </header>
+
+        <div class="otp-header-text">
+          <h1 id="otp-heading" class="otp-title">Verification Code</h1>
+          <p class="otp-subtitle">
+            verification code for <strong id="masked-phone">+91 &bull;&bull;&bull;&bull;&bull; &bull;&bull;66</strong>
+          </p>
+        </div>
+
+        <form id="otp-form" class="form-body otp-form" novalidate>
+          <div class="input-group">
+            <input
+              id="otp-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              value="659595"
+              placeholder="Enter 6-digit OTP"
+              autocomplete="one-time-code"
+              aria-label="Verification Code"
+            />
+          </div>
+          <p id="otp-error" class="otp-error-text" role="alert" aria-live="polite">Invalid OTP</p>
+
+          <button type="button" id="resend-otp-btn" class="btn btn-primary" disabled>
+            Resend OTP in 45s
+          </button>
+
+          <button type="submit" class="btn btn-primary">Confirm</button>
+
+          <button type="button" id="back-to-login-btn" class="back-login-link">
+            <span aria-hidden="true">&larr;</span> Back to Login
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== USER PRIVACY AGREEMENT MODAL ==================== -->
+      <div
+        id="privacy-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="privacy-modal-title"
+        hidden
+      >
+        <div class="modal-card">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <svg
+                class="shield-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#165EFF"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <h2 id="privacy-modal-title" class="modal-title">User Privacy Agreement</h2>
+            </div>
+            <button type="button" id="close-privacy-btn" class="modal-close-btn" aria-label="Close modal">
+              &times;
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <p class="modal-intro">
+              <strong>Welcome to DiwaPAY Support. Please read our User Privacy Agreement carefully before proceeding.</strong>
+            </p>
+            <p>
+              <strong>1. Information We Collect:</strong> We only collect information essential for service delivery, such as your registered phone number, display name, and session preferences.
+            </p>
+            <p>
+              <strong>2. Account Security:</strong> Your passwords, PINs, and authentication keys are strictly protected. We never ask for your PIN via direct messaging or unverified channels.
+            </p>
+            <p>
+              <strong>3. Data Encryption:</strong> All transactions and session transmissions are safeguarded using end-to-end industry standard security protocols.
+            </p>
+            <p>
+              <strong>4. Third Parties:</strong> Your private information will never be sold, rented, or distributed to unauthorized third parties without explicit consent.
+            </p>
+            <p>
+              By using DiwaPAY Support, you acknowledge and accept these terms and conditions.
+            </p>
+          </div>
+
+          <button type="button" id="agree-modal-btn" class="btn btn-primary modal-agree-btn">
+            I Understand &amp; Agree
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Toast Feedback -->
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
